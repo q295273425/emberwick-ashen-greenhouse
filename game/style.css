@@ -349,3 +349,34 @@ kbd { background: #12333a; border: 1px solid #2b5a63; border-radius: 4px; paddin
 /* Screenshot staging: freeze floaters mid-flight so they read in a still frame. */
 body.shot-mode .floater { animation: none; opacity: 1; transform: translate(-50%, -18px); }
 body.shot-mode .intent { animation: none; }
+
+/* --- Iteration 1: painted SVG art, greenhouse backdrop, hand fully on screen --- */
+#backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hang-lantern { animation: sway 5s ease-in-out infinite alternate; transform-origin: top center; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.avatar { width: 152px; height: 152px; overflow: hidden; padding: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255,214,150,.34), rgba(10,44,44,.55) 68%),
+    linear-gradient(180deg, #17454a, #0b2b2e); }
+.portrait { width: 100%; height: 100%; display: block; }
+.enemy-avatar.tier-boss { width: 184px; height: 184px; }
+.avatar.big { width: 188px; height: 188px; }
+.fighter { width: 212px; }
+#fighters { padding: 18px 48px 26px; }
+.card-art { display: flex; align-items: center; justify-content: center; height: 64px; padding: 2px 0;
+  background: radial-gradient(circle at 50% 42%, rgba(255,214,150,.42), rgba(6,24,26,.55) 74%),
+    linear-gradient(180deg, rgba(23,69,74,.9), rgba(10,34,36,.9)); }
+.card-motif { height: 60px; width: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+#handbar { height: 238px; padding: 14px 14px 12px; }
+.card { height: 202px; }
+.hand-slot { transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 2deg)) translateY(calc(abs(var(--i) - (var(--n) - 1) / 2) * 3px)); }
+.piles { width: 96px; flex: none; }
+.pile { white-space: nowrap; }
+#energy { width: 104px; flex: none; }
+.choice-row .card { height: 248px; }
+.choice-row .card-art { height: 76px; }
+.choice-row .card-motif { height: 72px; }
+#handbar { height: 234px; }
+.card { height: 196px; padding-top: 20px; }
+.card-art { height: 58px; }
+.card-motif { height: 54px; }
+.card-name { min-height: 30px; }

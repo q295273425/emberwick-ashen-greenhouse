@@ -327,7 +327,7 @@ function stageCombat(cover) {
   const c = g.combat;
   // A readable mid-fight: three enemies, statuses ticking, a full hand, energy partly spent.
   while (c.enemies.length < 3) {
-    c.enemies.push({ ...c.enemies[0], uid: 900 + c.enemies.length, name: 'Lantern Moth', icon: '🦋' });
+    c.enemies.push({ ...c.enemies[0], uid: 900 + c.enemies.length, name: 'Lantern Moth', icon: '🦋', id: 'moth' });
   }
   c.enemies[0].burn = 4; c.enemies[0].hp = Math.floor(c.enemies[0].maxHp * 0.62);
   c.enemies[1].venom = 3; c.enemies[1].vuln = 1;

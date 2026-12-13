@@ -4,6 +4,7 @@
 import { CARD_BY_ID, costOf, nameOf, textOf } from './cards.js';
 import { intentLabel } from './enemies.js';
 import { NODE_META, RELIC_BY_ID, reachableIds } from './world.js';
+import { portraitHtml, cardArtHtml, backdropHtml } from './art.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
@@ -19,7 +20,7 @@ export function cardHtml(inst, opts = {}) {
       title="${esc(def.flavor)}">
     <span class="card-cost">${costOf(inst)}</span>
     <span class="card-name">${esc(nameOf(inst))}</span>
-    <span class="card-art">${def.icon}</span>
+    <span class="card-art">${cardArtHtml(def)}</span>
     <span class="card-type">${def.type} · ${def.rarity}</span>
     <span class="card-text">${esc(textOf(inst))}</span>
     <span class="card-flavor">${esc(def.flavor)}</span>
@@ -66,7 +67,7 @@ function playerHtml(g) {
   const c = g.combat;
   return `<div class="fighter player" id="player-fighter">
     <div class="floaters">${floatersHtml(g, 'player')}</div>
-    <div class="avatar player-avatar"><span class="avatar-glyph">🧙</span><span class="lantern">🏮</span></div>
+    <div class="avatar player-avatar">${portraitHtml('wren')}</div>
     <div class="fighter-name">WREN, EMBER ALCHEMIST</div>
     ${hpBar(g.hp, g.maxHp)}
     <div class="fighter-sub">
@@ -91,7 +92,7 @@ function enemyHtml(g, enemy) {
     <div class="floaters">${floatersHtml(g, `enemy-${enemy.uid}`)}</div>
     ${enemy.dead ? '<div class="intent gone">💀 slain</div>'
       : `<div class="intent ${intent.cls}" title="This enemy will do this after your turn">${intent.icon} ${intent.text}</div>`}
-    <div class="avatar enemy-avatar tier-${enemy.tier}"><span class="avatar-glyph">${enemy.icon}</span></div>
+    <div class="avatar enemy-avatar tier-${enemy.tier}">${portraitHtml(enemy.id)}</div>
     <div class="fighter-name">${esc(enemy.name)}</div>
     ${hpBar(enemy.hp, enemy.maxHp, 'enemy-hp')}
     <div class="fighter-sub">
@@ -123,10 +124,10 @@ function combatHtml(g) {
   }).join('');
   const targeting = c.selectedUid !== null;
   return `<section id="scene">
-      <div class="dome"></div><div class="plants">🌿🌴🍃🌺🌿🌴🍃🌺🌿</div>
+      ${backdropHtml()}
       <div id="fighters">
         ${playerHtml(g)}
-        <div class="vs">🗡</div>
+        
         <div id="enemies">${c.enemies.map((e) => enemyHtml(g, e)).join('')}</div>
       </div>
       <div id="log">${g.log.slice(-3).map((line) => `<div>${esc(line)}</div>`).join('')}</div>
@@ -333,7 +334,7 @@ export function render(g) {
   const app = document.getElementById('app');
   let body = '';
   if (g.combat && ['combat', 'reward'].includes(g.screen)) body = combatHtml(g);
-  else body = `<section id="scene"><div class="dome"></div><div class="plants">🌿🌴🍃🌺🌿🌴🍃🌺🌿</div>
+  else body = `<section id="scene">${backdropHtml()}
     <div id="idle-hero"><div class="avatar player-avatar big"><span class="avatar-glyph">🧙</span><span class="lantern">🏮</span></div>
     <div class="fighter-name">WREN, EMBER ALCHEMIST</div>${hpBar(g.hp, g.maxHp)}</div></section>
     <section id="handbar" class="idle-bar"><div class="idle-text">🂠 Deck ${g.deck.length} cards · 🪙 ${g.gold} gold · Floor ${g.floor}/10 — the greenhouse waits.</div></section>`;
