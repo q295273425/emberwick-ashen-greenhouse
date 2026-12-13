@@ -332,7 +332,7 @@ function stageCombat(cover) {
   c.enemies[0].burn = 4; c.enemies[0].hp = Math.floor(c.enemies[0].maxHp * 0.62);
   c.enemies[1].venom = 3; c.enemies[1].vuln = 1;
   c.enemies[2].block = 6;
-  c.block = 9; c.str = 2; c.turn = 3; c.energy = 2;
+  c.block = 9; c.str = 2; c.turn = 3; c.energy = 2; c.heat = 3;
   c.hand = ['wildfire', 'embertoss', 'glassguard', 'venomdart', 'kindle']
     .map((id) => makeInstance(id, id === 'wildfire'));
   c.discard = [makeInstance('spark'), makeInstance('spark'), makeInstance('glassguard')];

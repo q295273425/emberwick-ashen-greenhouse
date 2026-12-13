@@ -142,6 +142,12 @@ function combatHtml(g) {
       <div id="energy" title="Energy: spend it on cards, refills each turn">
         <div class="orbs">${orbs}</div>
         <div class="energy-num">⚡ ${c.energy}/${c.maxEnergy} ENERGY</div>
+        <div class="heat-meter" title="Ember Heat: attacks deal +1 damage per Heat, chaining attacks builds it, it cools 1 each turn">
+          <span class="heat-label">EMBER HEAT</span>
+          <span class="heat-pips">${Array.from({ length: 5 }, (_, i) =>
+            `<span class="heat-pip ${i < (c.heat || 0) ? 'lit' : ''}"></span>`).join('')}</span>
+          <span class="heat-num">+${c.heat || 0} dmg</span>
+        </div>
       </div>
       <div id="hand">${hand || '<div class="empty-hand">No cards in hand — end your turn.</div>'}</div>
       <div id="turnbox">
@@ -189,7 +195,7 @@ function mapHtml(g, overlayOnly) {
       <div class="map-floor top">FLOOR 10 · DOME</div>
       <div class="map-floor bottom">FLOOR 1 · DOOR</div>
     </div>
-    <div class="legend">🗡 Battle &nbsp; 💀 Elite (relic) &nbsp; 🛌 Rest &nbsp; 🛒 Shop &nbsp; ❓ Event &nbsp; 🌋 Boss</div>
+    <div class="legend">⚔ Battle &nbsp; ☠ Elite (relic) &nbsp; ☾ Rest &nbsp; ⚖ Shop &nbsp; ? Event &nbsp; ♥ Boss</div>
     ${overlayOnly ? '<button class="bigbtn" data-action="close-map">Close map</button>' : ''}
   </div></div>`;
 }

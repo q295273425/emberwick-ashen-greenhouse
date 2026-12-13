@@ -50,12 +50,12 @@ export const EVENTS = [
 ];
 
 export const NODE_META = {
-  battle: { icon: '🗡', label: 'Battle' },
-  elite: { icon: '💀', label: 'Elite — relic!' },
-  rest: { icon: '🛌', label: 'Rest' },
-  shop: { icon: '🛒', label: 'Shop' },
-  event: { icon: '❓', label: 'Event' },
-  boss: { icon: '🌋', label: 'THE KILN HEART' },
+  battle: { icon: '⚔', label: 'Battle' },
+  elite: { icon: '☠', label: 'Elite — relic!' },
+  rest: { icon: '☾', label: 'Rest' },
+  shop: { icon: '⚖', label: 'Shop' },
+  event: { icon: '?', label: 'Event' },
+  boss: { icon: '♥', label: 'THE KILN HEART' },
 };
 
 // Ten rows: row 0 at the greenhouse door, row 9 the boss alone under the dome.

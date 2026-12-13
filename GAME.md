@@ -25,13 +25,13 @@ under the dome.
 
 ## Features
 
-- 33 original cards (attack/skill/power, common/uncommon/rare, all upgradeable),
+- 36 original cards (attack/skill/power, common/uncommon/rare, all upgradeable),
   9 enemy types with distinct intent patterns, 2 elites, a boss that enrages at half HP.
 - 8 relics, 4 events, branching 10-floor map, gold economy, run stats on the end screen.
 - Card hover lift, played-card animation, floating damage numbers, screen shake on big
   hits, turn banners, synthesized WebAudio sound (no audio files, mutable).
-- Static files only, zero network requests, no external assets — all art is CSS and
-  unicode glyphs. Run locally with `node serve.ts`, then open http://localhost:8080.
+- Static files only, zero network requests, no external assets — all art is hand-drawn inline SVG (portraits, greenhouse backdrop,
+  card motifs) plus CSS. Run locally with `node serve.ts`, then open http://localhost:8080.
 
 ## Layout
 

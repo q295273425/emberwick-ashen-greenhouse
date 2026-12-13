@@ -12,7 +12,7 @@ export function startCombat(g, nodeType) {
     enemies: ids.map((id) => spawnEnemy(id, g.floor, g.rng)),
     drawPile: g.rng.shuffle(g.deck.map((c) => ({ ...c }))),
     hand: [], discard: [], exhaust: [],
-    energy: 3, maxEnergy: 3, block: 0, str: 0, weak: 0, vuln: 0,
+    energy: 3, maxEnergy: 3, block: 0, str: 0, weak: 0, vuln: 0, heat: 0,
     powers: { thorns: 0, ember: 0, ward: 0 },
     turn: 1, selectedUid: null, busy: false, over: false,
   };
@@ -122,7 +122,7 @@ export function playCard(g, uid, targetUid = null) {
     const hits = fx.hits || 1;
     for (const enemy of targets) {
       for (let h = 0; h < hits; h++) {
-        let dmg = fx.dmg + c.str;
+        let dmg = fx.dmg + c.str + (c.heat || 0); // Ember Heat: chained attacks hit harder
         if (c.weak > 0) dmg = Math.floor(dmg * 0.75);
         damageEnemy(g, enemy, Math.max(0, dmg), h === 0 ? nameOf(inst) : null);
       }
@@ -150,6 +150,9 @@ export function playCard(g, uid, targetUid = null) {
     floater(g, 'player', `💚 +${healed}`, 'heal');
   }
   if (fx.draw) drawCards(g, fx.draw);
+  if (fx.heat) { c.heat = Math.min(5, (c.heat || 0) + fx.heat); floater(g, 'player', `🔥 Heat ${c.heat}`, 'status'); }
+  // Ember Heat builds as you chain attacks in a turn and cools between turns.
+  if (def.type === 'attack') c.heat = Math.min(5, (c.heat || 0) + 1);
 
   if (def.type === 'power' || fx.exhaust) c.exhaust.push(inst);
   else c.discard.push(inst);
@@ -214,6 +217,7 @@ export function enemyPhaseSteps(g) {
 export function startPlayerTurn(g) {
   const c = g.combat;
   c.turn++;
+  c.heat = Math.max(0, (c.heat || 0) - 1);
   c.energy = c.maxEnergy;
   c.block = 0;
   if (c.powers.ward) c.block += c.powers.ward;

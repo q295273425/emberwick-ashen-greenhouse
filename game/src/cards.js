@@ -41,6 +41,9 @@ export const CARDS = [
   C('cathedral', 'Cathedral of Glass', 3, 'power', 'rare', '⛪', { ward: 6, str: 1 }, { ward: 9, str: 2 }, 'Every pane a prayer, every prayer a wall.'),
   C('lastmatch', 'The Last Match', 0, 'attack', 'rare', '🧨', { dmg: 12, exhaust: true }, { dmg: 17 }, 'Spend it like it matters.'),
   C('overgrowth', 'Overgrowth', 2, 'power', 'rare', '🌳', { thorns: 2, ember: 1, heal: 5 }, { thorns: 4, ember: 2, heal: 8 }, 'The garden fights on your side now.'),
+  C('bellows', 'Bellows Breath', 0, 'skill', 'common', '♨', { heat: 2 }, { heat: 3 }, 'The coals lean closer.'),
+  C('whitehot', 'White-Hot Edge', 1, 'attack', 'uncommon', '🗡', { dmg: 6, heat: 1 }, { dmg: 9 }, 'It cuts before it touches.'),
+  C('furnaceheart', 'Furnace Heart', 2, 'power', 'rare', '❤‍🔥', { heat: 3, str: 1 }, { heat: 5 }, 'Your ribs, a kiln door.'),
   C('starglass', 'Starglass Lens', 1, 'skill', 'rare', '🔭', { draw: 3, energy: 1, exhaust: true }, { draw: 4 }, 'Focus is just fire, aimed.'),
 ];
 
@@ -96,6 +99,7 @@ export function textOf(inst) {
   if (fx.ward) parts.push(`At turn start, gain ${fx.ward} Block.`);
   if (fx.draw) parts.push(`Draw ${fx.draw} card${fx.draw > 1 ? 's' : ''}.`);
   if (fx.energy) parts.push(`Gain ${fx.energy} Energy.`);
+  if (fx.heat) parts.push(`Gain ${fx.heat} Ember Heat.`);
   if (fx.heal) parts.push(`Heal ${fx.heal} HP.`);
   if (fx.retain) parts.push('Retain.');
   if (fx.exhaust) parts.push('Exhaust.');
