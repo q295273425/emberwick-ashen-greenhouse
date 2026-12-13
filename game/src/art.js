@@ -15,7 +15,7 @@ const PORTRAITS = {
     <path d="M28 112 C30 84 42 70 60 70 L60 112 Z" fill="#0e2e30" opacity=".55"/>
     <circle cx="60" cy="56" r="19" fill="#f2c894"/>
     <path d="M41 52 C42 34 52 24 66 22 C58 30 56 36 58 42 C70 40 80 44 84 50 C74 56 48 58 41 52 Z" fill="#1d4e63"/>
-    <path d="M38 54 C50 48 72 48 84 54 C72 60 50 60 38 54 Z" fill="#2b6a7d"/>
+    <path d="M37 50 C50 43 72 43 85 50 C72 55 50 55 37 50 Z" fill="#2b6a7d"/>
     <circle cx="53" cy="57" r="2.6" fill="#26303a"/><circle cx="67" cy="57" r="2.6" fill="#26303a"/>
     <path d="M54 66 Q60 70 66 66" stroke="#a85f3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <circle cx="47" cy="63" r="3.4" fill="#e89a7a" opacity=".7"/><circle cx="73" cy="63" r="3.4" fill="#e89a7a" opacity=".7"/>

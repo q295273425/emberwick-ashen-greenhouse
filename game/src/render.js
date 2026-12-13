@@ -92,7 +92,7 @@ function enemyHtml(g, enemy) {
     <div class="floaters">${floatersHtml(g, `enemy-${enemy.uid}`)}</div>
     ${enemy.dead ? '<div class="intent gone">💀 slain</div>'
       : `<div class="intent ${intent.cls}" title="This enemy will do this after your turn">${intent.icon} ${intent.text}</div>`}
-    <div class="avatar enemy-avatar tier-${enemy.tier}">${portraitHtml(enemy.id)}</div>
+    <div class="avatar enemy-avatar tier-${enemy.tier} foe-${enemy.id}">${portraitHtml(enemy.id)}</div>
     <div class="fighter-name">${esc(enemy.name)}</div>
     ${hpBar(enemy.hp, enemy.maxHp, 'enemy-hp')}
     <div class="fighter-sub">
@@ -312,7 +312,7 @@ function titleHtml(g) {
     <p class="panel-sub">Climb ten floors of burning glass. Read every enemy's <b>intent</b> before you act,
       spend <b>⚡ Energy</b> on fire, venom and glass, and build a deck that can drown the 🌋 Kiln Heart.</p>
     <div class="howto">
-      <span>🖱 Click a card, then a target</span><span>⌨ 1–9 play · E end turn · M map</span><span>🗺 Choose your path</span>
+      <span>🖱 Click a card, then a target</span><span>⌨ 1–9 play · E end turn · M map</span><span>🗺 Choose your path</span><span>🔥 Chain attacks to build Ember Heat</span>
     </div>
     <button class="bigbtn huge" data-action="start-run">▶ Enter the greenhouse</button>
     <div class="seed-line">seed ${g.seed} · add ?seed=anything to replay a run</div>
